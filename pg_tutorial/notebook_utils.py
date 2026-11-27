@@ -93,7 +93,7 @@ def evaluate(
     while total_episodes < n_eval_episodes:
         # retrieve prev and current lateral error
         lateral_error = obs[IDX_LATERAL_ERROR]
-        action = controller(lateral_error, prev_lateral_error)
+        action = controller(lateral_error)
 
         obs, reward, terminated, truncated, info = env.step(action)
         prev_lateral_error = lateral_error
